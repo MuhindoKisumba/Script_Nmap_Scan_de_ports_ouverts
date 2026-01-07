@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# ================================
+# Script Nmap - Scan de ports ouverts
+# Auteur : Muhindo Kisumba
+# Description : Détecte les ports ouverts d'un appareil sur le réseau
+# ================================
+
+# Vérifier si nmap est installé
+if ! command -v nmap &> /dev/null
+then
+    echo "Nmap n'est pas installé. Installez-le avec : sudo apt install nmap"
+    exit 1
+fi
+
+# Demande de l'adresse IP cible
+read -p "Entrez l'adresse IP de la cible : " TARGET
+
+# Nom du fichier de sortie
+OUTPUT="scan_nmap_$TARGET.txt"
+
+echo "Scan de l'appareil $TARGET en cours..."
+echo "Résultats enregistrés dans $OUTPUT"
+echo "----------------------------------------"
+
+# Scan Nmap
+sudo nmap -sS -sV -p- --open -T4 $TARGET -oN $OUTPUT
+
+echo "Scan terminé avec succès !"
+
